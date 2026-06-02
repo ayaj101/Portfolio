@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#111;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 120px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#111;
+      font-size:18px;
+      font-weight:500;
+      padding:10px 18px;
+      border-radius:14px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover,
+    .active{
+      border:2px solid #d4d4d4;
+      background:white;
+    }
+
+    /* ABOUT SECTION */
+
+    .about{
+      padding:70px 120px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h1{
+      font-size:70px;
+      font-weight:700;
+      margin-bottom:15px;
+    }
+
+    .underline{
+      width:110px;
+      height:6px;
+      background:#11112c;
+      margin:auto;
+      border-radius:20px;
+    }
+
+    /* SUMMARY SECTION */
+
+    .summary-card{
+      background:white;
+      border:1px solid #ddd;
+      border-radius:22px;
+      padding:40px;
+      margin-bottom:60px;
+      transition:0.3s;
+    }
+
+    .summary-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .summary-card h2{
+      font-size:38px;
+      margin-bottom:25px;
+      font-weight:600;
+      color:#11112c;
+    }
+
+    .summary-card p{
+      font-size:21px;
+      line-height:1.9;
+      color:#5c6170;
+    }
+
+    /* TOP CARDS */
+
+    .top-cards{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:35px;
+      margin-bottom:60px;
+    }
+
+    .card{
+      background:white;
+      border:1px solid #ddd;
+      border-radius:22px;
+      padding:35px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .card h2{
+      font-size:38px;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    .card p{
+      font-size:21px;
+      line-height:1.9;
+      color:#5c6170;
+    }
+
+    /* FEATURE CARDS */
+
+    .feature-cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:35px;
+    }
+
+    .feature-box{
+      background:white;
+      border:1px solid #ddd;
+      border-radius:22px;
+      padding:45px 30px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .icon-circle{
+      width:85px;
+      height:85px;
+      background:#f0f0f0;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:auto;
+      margin-bottom:28px;
+    }
+
+    .icon-circle i{
+      font-size:36px;
+      color:#11112c;
+    }
+
+    .feature-box h3{
+      font-size:34px;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .feature-box p{
+      font-size:20px;
+      line-height:1.8;
+      color:#5c6170;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1200px){
+
+      .about{
+        padding:60px 40px;
+      }
+
+      nav{
+        padding:25px 40px;
+      }
+
+      .section-title h1{
+        font-size:55px;
+      }
+    }
+
+    @media(max-width:992px){
+
+      .top-cards{
+        grid-template-columns:1fr;
+      }
+
+      .feature-cards{
+        grid-template-columns:1fr;
+      }
+
+      .card h2,
+      .summary-card h2{
+        font-size:30px;
+      }
+
+      .feature-box h3{
+        font-size:28px;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .section-title h1{
+        font-size:42px;
+      }
+
+      .card p,
+      .feature-box p,
+      .summary-card p{
+        font-size:17px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Mo Aayaj Mansuri</div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutme.html" class="active">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- ABOUT SECTION -->
+
+  <section class="about">
+
+    <div class="section-title">
+      <h1>About Me</h1>
+      <div class="underline"></div>
+    </div>
+
+    <!-- SUMMARY SECTION -->
+
+    <div class="summary-card">
+
+      <h2>Professional Summary</h2>
+
+      <p>
+        Aspiring Software Developer with a strong foundation in Java, SQL,
+        and web technologies, focused on building scalable and efficient
+        applications. Currently pursuing B.Tech in Computer Science and
+        Business Systems (CSBS) at Medi-Caps University. Hands-on experience
+        in backend development, AWS cloud fundamentals, and responsive UI
+        design. Eager to contribute through problem-solving, adaptability,
+        and teamwork while growing as a backend or full-stack developer.
+      </p>
+
+    </div>
+
+    <!-- TOP INFO CARDS -->
+
+    <div class="top-cards">
+
+      <div class="card">
+
+        <h2>Background</h2>
+
+        <p>
+          I'm currently pursuing my B.Tech in Computer Science Engineering,
+          with a strong focus on full-stack development. My journey in
+          software development has been driven by a passion for creating
+          impactful solutions that solve real-world problems.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Interests</h2>
+
+        <p>
+          Beyond coding, I'm an avid cricket enthusiast and love exploring
+          nature. These interests help me maintain a balanced perspective
+          and fuel my creativity in problem-solving and software design.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- FEATURE BOXES -->
+
+    <div class="feature-cards">
+
+      <div class="feature-box">
+
+        <div class="icon-circle">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <h3>Technical Excellence</h3>
+
+        <p>
+          Committed to writing clean, efficient, and maintainable code
+        </p>
+
+      </div>
+
+      <div class="feature-box">
+
+        <div class="icon-circle">
+          <i class="fa-regular fa-lightbulb"></i>
+        </div>
+
+        <h3>Innovation</h3>
+
+        <p>
+          Always exploring new technologies and approaches to solve problems
+        </p>
+
+      </div>
+
+      <div class="feature-box">
+
+        <div class="icon-circle">
+          <i class="fa-solid fa-bullseye"></i>
+        </div>
+
+        <h3>Goal-Oriented</h3>
+
+        <p>
+          Focused on delivering impactful solutions that make a difference
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>

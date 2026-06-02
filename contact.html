@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Section</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#111;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 120px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:40px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#111;
+      font-size:18px;
+      font-weight:500;
+      padding:10px 18px;
+      border-radius:14px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover,
+    .active{
+      border:2px solid #d4d4d4;
+    }
+
+    /* CONTACT SECTION */
+
+    .contact-section{
+      padding:80px 120px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h1{
+      font-size:65px;
+      margin-bottom:15px;
+    }
+
+    .underline{
+      width:100px;
+      height:5px;
+      background:#11112c;
+      margin:auto;
+      border-radius:20px;
+      margin-bottom:20px;
+    }
+
+    .section-title p{
+      font-size:22px;
+      color:#666;
+    }
+
+    /* CONTACT CONTAINER */
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:1fr 1.2fr;
+      gap:40px;
+      align-items:start;
+    }
+
+    /* LEFT SIDE */
+
+    .contact-info{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      border:1px solid #ddd;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .contact-info h2{
+      font-size:38px;
+      margin-bottom:20px;
+    }
+
+    .contact-info p{
+      color:#666;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .info-box{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:28px;
+    }
+
+    .info-icon{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#f1f3ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .info-icon i{
+      font-size:24px;
+      color:#11112c;
+    }
+
+    .info-text h3{
+      font-size:20px;
+      margin-bottom:5px;
+    }
+
+    .info-text p{
+      margin:0;
+      font-size:16px;
+      color:#666;
+    }
+
+    /* SOCIAL LINKS */
+
+    .social-links{
+      margin-top:35px;
+      display:flex;
+      gap:18px;
+    }
+
+    .social-links a{
+      width:55px;
+      height:55px;
+      background:#11112c;
+      color:white;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-decoration:none;
+      font-size:22px;
+      transition:0.3s;
+    }
+
+    .social-links a:hover{
+      transform:translateY(-5px);
+      background:#20204f;
+    }
+
+    /* RIGHT SIDE FORM */
+
+    .contact-form{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      border:1px solid #ddd;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .contact-form h2{
+      font-size:38px;
+      margin-bottom:30px;
+    }
+
+    .form-group{
+      margin-bottom:25px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:10px;
+      font-size:17px;
+      font-weight:500;
+    }
+
+    .form-group input,
+    .form-group textarea{
+      width:100%;
+      padding:16px;
+      border-radius:14px;
+      border:1px solid #ddd;
+      font-size:16px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus{
+      border-color:#11112c;
+      box-shadow:0 0 0 3px rgba(17,17,44,0.08);
+    }
+
+    .form-group textarea{
+      resize:none;
+      height:160px;
+    }
+
+    /* BUTTON */
+
+    .submit-btn{
+      width:100%;
+      padding:18px;
+      border:none;
+      border-radius:14px;
+      background:#020220;
+      color:white;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .profile-image{
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+  .profile-image img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #11112c;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  }
+    .submit-btn:hover{
+      background:#11113d;
+      transform:translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1100px){
+
+      nav{
+        padding:25px 40px;
+      }
+
+      .contact-section{
+        padding:60px 40px;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .section-title h1{
+        font-size:45px;
+      }
+
+      .section-title p{
+        font-size:18px;
+      }
+
+      .contact-info,
+      .contact-form{
+        padding:30px 22px;
+      }
+
+      .contact-info h2,
+      .contact-form h2{
+        font-size:30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Mo Aayaj Mansuri</div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutme.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- CONTACT SECTION -->
+
+  <section class="contact-section">
+
+    <div class="section-title">
+
+      <h1>Contact Me</h1>
+
+      <div class="underline"></div>
+
+      <p>Let's connect and build something amazing together</p>
+      <div class="profile-image">
+    <img src="images/myphoto.jpg" alt="Mo Aayaj Mansuri">
+      </div>
+    </div>
+
+    <!-- CONTACT CONTAINER -->
+
+    <div class="contact-container">
+
+      <!-- LEFT SIDE -->
+
+      <div class="contact-info">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+          Feel free to reach out for collaborations, internships,
+          freelance opportunities, or just a friendly conversation.
+        </p>
+
+        <!-- EMAIL -->
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div class="info-text">
+            <h3>Email</h3>
+            <p>ayajmansuri94@gmail.com</p>
+          </div>
+
+        </div>
+
+        <!-- PHONE -->
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+
+          <div class="info-text">
+            <h3>Phone</h3>
+            <p>+91 88273 21609</p>
+          </div>
+
+        </div>
+
+        <!-- LOCATION -->
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="info-text">
+            <h3>Location</h3>
+            <p>Indore, Madhya Pradesh, India</p>
+          </div>
+
+        </div>
+
+        <!-- SOCIAL LINKS -->
+
+        <div class="social-links">
+
+          <a href="https://github.com/ayaj101"
+             target="_blank">
+            <i class="fa-brands fa-github"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/mo-aayaj-mansuri-259570306?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+             target="_blank">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://www.instagram.com/mr_ayaj_786?igsh=MTNmZXR5Zjg5MXo1dA=="
+             target="_blank">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE FORM -->
+
+      <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        <form>
+
+          <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input type="text"
+                   placeholder="Enter your name"
+                   required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   placeholder="Enter your email"
+                   required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Subject</label>
+
+            <input type="text"
+                   placeholder="Enter subject"
+                   required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Message</label>
+
+            <textarea placeholder="Write your message..."
+                      required></textarea>
+
+          </div>
+
+          <button type="submit" class="submit-btn">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Message
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
